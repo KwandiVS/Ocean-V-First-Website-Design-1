@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ocean V Tech · elegant portfolio</title>
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ===== RESET & GLOBAL ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b0c1e 0%, #141432 100%);
+      min-height: 100vh;
+      color: #f0f0ff;
+      line-height: 1.6;
+    }
+
+    /* ===== TRANSPARENT MENU ===== */
+    .navbar {
+      background: rgba(10, 5, 30, 0.25);        /* deep transparent base */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.2rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-container a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      padding: 0.4rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-container a:hover {
+      border-bottom-color: #6b8cff;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ===== MAIN CONTENT (each page) ===== */
+    .page {
+      max-width: 1200px;
+      margin: 2.5rem auto;
+      padding: 0 2rem 4rem;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+      color: white;
+      letter-spacing: -0.5px;
+      border-left: 6px solid #5f3bff;
+      padding-left: 1.5rem;
+      text-shadow: 0 2px 8px #2a1b6e;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 350;
+      margin: 2rem 0 1.2rem;
+      color: #c7d2ff;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      color: #b1c2ff;
+      margin-bottom: 1rem;
+    }
+
+    /* blue / dark purple / white scheme */
+    .card, .game-box, .slideshow-container, .service-list, .contact-grid, .project-cat {
+      background: rgba(25, 20, 50, 0.4);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(90, 70, 200, 0.2);
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 0 25px 40px -15px #03010e;
+    }
+
+    /* ===== HOME PAGE : slideshow, services, games ===== */
+    .slideshow-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      border-radius: 32px;
+      margin-bottom: 3rem;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      display: flex;
+      align-items: flex-end;
+      padding: 2rem;
+      color: white;
+      font-size: 2rem;
+      font-weight: 600;
+      text-shadow: 0 4px 15px black;
+    }
+
+    .slide.active {
+      opacity: 1;
+      z-index: 5;
+    }
+
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, transparent 50%);
+      z-index: -1;
+    }
+
+    /* sample project backgrounds (elegant placeholders) */
+    .slide1 { background-image: linear-gradient(125deg, #284ba0, #7f4fcf), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTUgM2gxNHYySDV6bTAgMTZoM3YyaC0yeiIgb3BhY2l0eT0iMC4zIi8+PC9zdmc+'); background-blend-mode: overlay; }
+    .slide2 { background-image: linear-gradient(125deg, #5f2b9c, #2b6c9c), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4='); background-blend-mode: soft-light; }
+    .slide3 { background-image: linear-gradient(125deg, #303f9f, #9f3f9f), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBvbHlnb24gcG9pbnRzPSIxMiwyIDE1LDkgMjIsOSAxNiwxNCAxOSwyMiAxMiwxNyA1LDIyIDgsMTQgMiw5IDksOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48L3N2Zz4='); background-blend-mode: overlay; }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin: 2.5rem 0;
+    }
+    .service-item {
+      background: rgba(10, 5, 40, 0.5);
+      border-radius: 24px;
+      padding: 1.8rem 1.2rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid #4d3c9e40;
+      text-align: center;
+      font-weight: 500;
+      color: #e0dcff;
+      transition: 0.2s;
+    }
+    .service-item i {
+      color: #7d9eff;
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    /* games row */
+    .game-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .game-box {
+      flex: 1 1 200px;
+      text-align: center;
+      background: rgba(18, 10, 45, 0.7);
+      border: 1px solid #9b89ff30;
+      padding: 1.5rem 1rem;
+    }
+    .game-box h4 {
+      color: #b1b9ff;
+      font-size: 1.7rem;
+      margin-bottom: 0.5rem;
+    }
+    .game-box p {
+      background: #1d174b;
+      padding: 0.8rem;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: default;
+      border: 1px solid #6e63e6;
+    }
+
+    /* ===== CONTACT PAGE ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .contact-item {
+      background: rgba(30, 20, 70, 0.5);
+      padding: 1.8rem;
+      border-radius: 30px;
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 1.3rem;
+      border: 1px solid #3b2e8f;
+      transition: all 0.2s;
+    }
+    .contact-item i {
+      font-size: 2.4rem;
+      color: #5f8eff;
+      min-width: 50px;
+    }
+    .contact-item a {
+      color: white;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .contact-item a:hover {
+      text-decoration: underline;
+      color: #b3c7ff;
+    }
+
+    /* ===== ABOUT PAGE sections (swap layout) ===== */
+    .about-section {
+      margin: 3.5rem 0;
+    }
+    .section-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+      margin: 3rem 0;
+      background: rgba(10, 7, 35, 0.3);
+      backdrop-filter: blur(6px);
+      border-radius: 48px;
+      padding: 2rem;
+      border: 1px solid #6b4eff30;
+    }
+    .section-img {
+      flex: 1 1 200px;
+      text-align: center;
+    }
+    .section-img img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 40px 10px 40px 10px;
+      box-shadow: 0 20px 30px -5px #030113;
+      border: 3px solid #6a5acd;
+    }
+    .section-text {
+      flex: 2 1 300px;
+      font-size: 1.2rem;
+      color: #eae5ff;
+    }
+    .section-text h3 {
+      color: white;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      border-left: 5px solid #4267ff;
+      padding-left: 1rem;
+    }
+
+    /* interchange right/left via order */
+    .section-block:nth-child(2) .section-img { order: 2; }
+    .section-block:nth-child(2) .section-text { order: 1; }
+
+    /* ===== PROJECTS PAGE ===== */
+    .project-cat {
+      margin: 2rem 0;
+      background: rgba(20, 15, 45, 0.5);
+    }
+    .cat-title {
+      font-size: 2rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 2px solid #4455cc;
+      padding-bottom: 0.8rem;
+      margin-bottom: 2rem;
+    }
+    .project-list {
+      columns: 2 240px;
+      column-gap: 2rem;
+      list-style: none;
+    }
+    .project-list li {
+      background: rgba(60, 40, 120, 0.3);
+      margin-bottom: 0.8rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      break-inside: avoid;
+      border: 1px solid #735feb60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .project-list i {
+      color: #4e8aff;
+    }
+    .slideshow-ref {
+      font-size: 0.9rem;
+      color: #baceff;
+      margin-top: 1rem;
+      font-style: italic;
+    }
+    .slideshow-ref i {
+      margin-right: 6px;
+    }
+    .auto-slideshow {
+     position: relative;
+     max-width: 600px;
+     margin: 20px auto;
+     min-height: 300px;
+    }
+
+   .auto-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+   }
+
+   .auto-slide.active {
+    opacity: 1;
+   }
+
+    /* ===== footer / micro ===== */
+    .footnote {
+      text-align: center;
+      margin-top: 4rem;
+      color: #9790cc;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .navbar { padding: 1rem; }
+      .nav-container { gap: 1.5rem; }
+      .section-block { flex-direction: column; }
+      .section-block:nth-child(2) .section-img { order: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== TRANSPARENT MENU (same on all pages) ===== -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-link" data-page="home">HOME</a>
+      <a href="#about" class="nav-link" data-page="about">ABOUT</a>
+      <a href="#projects" class="nav-link" data-page="projects">PROJECTS</a>
+      <a href="#contact" class="nav-link" data-page="contact">CONTACT</a>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE CONTAINER (dynamic single‑page behaviour) ===== -->
+  <main id="app">
+
+    <!-- ############  HOME PAGE  ############ -->
+    <section id="home" class="page" style="display: block;">
+      <h1>code & design · ocean v tech</h1>
+      <!-- slideshow -->
+      <div class="slideshow-container" id="projectSlideshow">
+        <div class="slide slide1 active">android app · e‑commerce suite</div>
+        <div class="slide slide2">machine learning dashboard</div>
+        <div class="slide slide3">game dev · lost chrono</div>
+      </div>
+
+      <!-- services list (provided) -->
+      <h2>✦ services</h2>
+      <div class="service-list">
+        <div class="service-item"><i class="fas fa-laptop-code"></i> software dev (android, iOS, ML)</div>
+        <div class="service-item"><i class="fas fa-globe"></i> website authoring (static/dynamic)</div>
+        <div class="service-item"><i class="fas fa-paint-brush"></i> graphic design (logo, poster, sticker)</div>
+        <div class="service-item"><i class="fas fa-gamepad"></i> game development</div>
+        <div class="service-item"><i class="fas fa-chart-line"></i> data analysis</div>
+      </div>
+
+      <!-- small game sample section (JavaScript sim) -->
+     <h2>⚡ play mini samples</h2>
+<div style="display: flex; justify-content: center; margin: 2rem 0;">
+  <a href="Game Play.html" style="text-decoration: none;">
+    <button style="background: linear-gradient(145deg, #4a3f8c, #2a1f5e); border: none; border-radius: 60px; padding: 1.5rem 4rem; cursor: pointer; box-shadow: 0 15px 25px -10px #020617; transition: all 0.2s ease; border: 1px solid #b2abff; display: flex; flex-direction: column; align-items: center; gap: 10px;" 
+            onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 25px 30px -12px #000d1f';" 
+            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 15px 25px -10px #020617';">
+      <div style="display: flex; gap: 30px; align-items: center;">
+        <span style="font-size: 2rem;">⭕</span>
+        <span style="font-size: 2rem;">🗃️</span>
+        <span style="font-size: 2rem;">🐍</span>
+      </div>
+      <div style="color: white; font-size: 1.8rem; font-weight: 500; letter-spacing: 1px;">🎮 PLAY GAMES</div>
+      <div style="color: #b2abff; font-size: 1rem;">tic‑tac‑toe · sudoku · snake</div>
+      <i class="fas fa-arrow-right" style="color: #b2abff; font-size: 1.5rem; margin-top: 5px;"></i>
+    </button>
+  </a>
+</div>
+<p style="color: #b2abff; text-align: center;">(* click the button to open the full interactive Game Play page)</p>
+    </section>
+
+    <!-- ############  ABOUT PAGE  ############ -->
+    <section id="about" class="page" style="display: none;">
+      <h1>about · journey</h1>
+      
+      <!-- 1. beginning (title top left, img left, text right) -->
+      <div class="about-section">
+        <div class="section-block">
+          <div class="section-img">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%232b1b6e' stroke='%23978aff' stroke-width='3' /%3E%3Ctext x='20' y='60' fill='white' font-size='16'%3E⚙️ 2012%3C/text%3E%3C/svg%3E" alt="tech beginning">
+          </div>
+          <div class="section-text">
+            <h3>⚡ beginning of tech journey</h3>
+            <p>Early in high school I was mesmerized by gaming mechanics — how a few lines of code could create worlds. That curiosity expanded to computer internals, pushing me to build, break and understand. From save‑game editors to understanding interrupts, the path was set.</p>
+          </div>
+        </div>
+
+        <!-- 2. current competency (img right, text left) using interchange above -->
+        <div class="section-block">
+          <div class="section-img">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 100 100'%3E%3Crect width='90' height='90' x='5' y='5' fill='%232f2670' stroke='%23857ad0' stroke-width='4' /%3E%3Ctext x='18' y='55' fill='white' font-size='12'%3Ediploma ICT%3C/text%3E%3C/svg%3E" alt="cert">
+          </div>
+          <div class="section-text">
+            <h3>🧠 current tech competency</h3>
+            <p>I hold a diploma in ICT, Data Analysis, and <strong>cyber security (ISO 27001:2022/Amd 1:2024)</strong>. Skilled in software dev (Android, iOS, ML), website authoring (static/dynamic), graphic design, game development and data analysis — exactly the services I provide.</p>
+          </div>
+        </div>
+
+        <!-- 3. future goals (img left, text right) -->
+        <div class="section-block">
+          <div class="section-img">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 80,30 80,70 50,90 20,70 20,30' fill='%23302677' stroke='%23958cf0' stroke-width='3' /%3E%3Ctext x='28' y='55' fill='white' font-size='11'%3Erevolution%3C/text%3E%3C/svg%3E" alt="future">
+          </div>
+          <div class="section-text">
+            <h3>🌌 future goals</h3>
+            <p>Revolutionising tech without compromising user‑friendliness, affordability. Spearheading digitalisation of modern processes (private & public). Creating a safe cyber space for all, and kickstarting the next generation of game engines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ############  PROJECTS PAGE  ############ -->
+    <section id="projects" class="page" style="display: none;">
+      <h1>projects · by category</h1>
+
+      <!-- cat: software development -->
+      <div class="project-cat">
+        <div class="cat-title"><i class="fas fa-mobile-alt"></i> software development</div>
+        <ul class="project-list">
+          <li><i class="fas fa-check-circle"></i> android app: smartPOS</li>
+          <li><i class="fas fa-check-circle"></i> FOREX Trading Robot with dynamic dashboard (Python + MT5)</li>
+          <li><i class="fas fa-check-circle"></i> e-commerce dash board (Flip!t)</li>
+          <li><i class="fas fa-check-circle"></i> computer vision toolkit</li>
+        </ul>
+        <div class="slideshow-ref"><i class="fas fa-images"></i> slideshow: portfolio app carousel</div>
+      </div>
+
+      <!-- cat: website authoring -->
+      <div class="project-cat">
+        <div class="cat-title"><i class="fas fa-code"></i> website authoring</div>
+        <ul class="project-list">
+          <li><i class="fas fa-check-circle"></i> corporate dynamic site (Smartkids Preschool)</li>
+          <li><i class="fas fa-check-circle"></i> Personal Static Website</li>
+          <li><i class="fas fa-check-circle"></i> e‑commerce (Flip!t)</li>
+        </ul>
+        <div class="slideshow-ref"><i class="fas fa-images"></i> slideshow: web gallery</div>
+      </div>
+
+      <!-- cat: graphic design -->
+      <div class="project-cat">
+        <div class="cat-title"><i class="fas fa-palette"></i> graphic design</div>
+        <ul class="project-list">
+          <li><i class="fas fa-check-circle"></i> logo collection (10+ brands)</li>
+          <li><i class="fas fa-check-circle"></i> social media posts / stickers</li>
+          <li><i class="fas fa-check-circle"></i> posters & flyers</li>
+        </ul>
+        <div class="slideshow-ref"><i class="fas fa-images"></i> slideshow: design portfolio
+          <div class="auto-slideshow">
+            <img class="auto-slide" src="St Theresa's primary school.jpg" alt="Design 1">
+            <img class="auto-slide" src="Mahlinza Poster.jpg" alt="Design 2">
+            <img class="auto-slide" src="Ocean V Logo.png" alt="Design 3">
+          </div>
+        </div>
+
+	
+
+      <!-- cat: game development + data analysis -->
+      <div class="project-cat">
+        <div class="cat-title"><i class="fas fa-dice-d6"></i> game dev & data</div>
+        <ul class="project-list">
+          <li><i class="fas fa-check-circle"></i> 2D puzzle platformer “Chroma”</li>
+          <li><i class="fas fa-check-circle"></i> multiplayer snake prototype</li>
+          <li><i class="fas fa-check-circle"></i> sales analytics (power BI)</li>
+          <li><i class="fas fa-check-circle"></i> cyber threat analysis</li>
+        </ul>
+        <div class="slideshow-ref"><i class="fas fa-images"></i> slideshow: gameplay + dashboards</div>
+      </div>
+    </section>
+
+    <!-- ############  CONTACT PAGE  ############ -->
+    <section id="contact" class="page" style="display: none;">
+      <h1>contact · ocean v tech</h1>
+      <div class="contact-grid">
+        <div class="contact-item"><i class="fas fa-phone-alt"></i> <span>+268 7679 0096 / +268 7979 0096</span></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:kwandivs@gmail.com">kwandivs@gmail.com</a></div>
+        <div class="contact-item"><i class="fab fa-facebook"></i> <a href="https://www.facebook.com/profile.php?id=61588382395136">Ocean V Tech</a></div>
+        <div class="contact-item"><i class="fab fa-instagram"></i> <a href="#">Ocean V Tech</a></div>
+        <div class="contact-item"><i class="fab fa-linkedin"></i> <a href="#">Simelane Vuyani</a></div>
+      </div>
+      <!-- extra icons note -->
+      <p style="margin-top: 2rem; color: #a9a2e6;"><i class="fas fa-star"></i> direct messages welcome</p>
+    </section>
+  </main>
+
+  <div class="footnote">✦ ocean v tech · elegant portfolio ✦</div>
+
+  <!-- slideshow & navigation logic -->
+  <script>
+    (function() {
+      // ----- slideshow (home) -----
+      const slides = document.querySelectorAll('.slide');
+      let currentSlide = 0;
+
+      function nextSlide() {
+        if (slides.length === 0) return;
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+      }
+      if (slides.length > 0) {
+        setInterval(nextSlide, 3000); // 3 sec as required
+      }
+
+      // ----- single page navigation (4 pages) -----
+      const pages = {
+        home: document.getElementById('home'),
+        about: document.getElementById('about'),
+        projects: document.getElementById('projects'),
+        contact: document.getElementById('contact')
+      };
+
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function showPage(pageId) {
+        // hide all
+        Object.values(pages).forEach(p => p.style.display = 'none');
+        // show selected
+        if (pages[pageId]) pages[pageId].style.display = 'block';
+        // update URL hash without jump (optional)
+        window.location.hash = pageId;
+      }
+
+      // attach click listeners to menu
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const page = link.dataset.page; // home, about, projects, contact
+          if (page) showPage(page);
+        });
+      });
+
+      // initial page from hash or default home
+      const initialHash = window.location.hash.replace('#', '');
+      if (initialHash && pages[initialHash]) {
+        showPage(initialHash);
+      } else {
+        showPage('home');
+      }
+    })();
+
+let autoSlideIndex = 0;
+const autoSlides = document.getElementsByClassName("auto-slide");
+
+function showAutoSlides() {
+  for (let i = 0; i < autoSlides.length; i++) {
+    autoSlides[i].classList.remove("active");
+  }
+  
+  autoSlideIndex++;
+  if (autoSlideIndex > autoSlides.length) {
+    autoSlideIndex = 1;
+  }
+  
+  autoSlides[autoSlideIndex-1].classList.add("active");
+  setTimeout(showAutoSlides, 3000); // Change image every 3 seconds
+}
+
+// Start the slideshow
+showAutoSlides();
+  </script>
+</body>
+</html>
